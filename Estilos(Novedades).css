@@ -737,3 +737,124 @@ button,
         transition-duration: 0.01ms;
     }
 }
+
+/* =========================================================
+   IGUALAR NAVEGACIÓN SUPERIOR DE NOVEDADES A PRESENTACIÓN
+   ========================================================= */
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+}
+
+[id] {
+    scroll-margin-top: 72px;
+}
+
+.menu-desplegable {
+    top: 15px;
+    left: 10px;
+}
+
+.menu-desplegable.abierto {
+    top: 20px;
+    left: calc(min(70vw, 380px) - 52px);
+}
+
+@media screen and (min-width: 768px) {
+    html {
+        scroll-padding-top: 64px;
+    }
+
+    [id] {
+        scroll-margin-top: 64px;
+    }
+
+    .encabezado {
+        display: block;
+        width: 100%;
+        padding: 0;
+        background-image: none;
+        background-color: transparent;
+    }
+
+    .encabezado-superior {
+        display: none;
+    }
+
+    .encabezado .menu-lateral {
+        position: static;
+        top: auto;
+        left: auto;
+        right: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        width: 100%;
+        max-width: none;
+        height: auto;
+        min-height: 0;
+        margin: 0;
+        padding: 12px 24px;
+        background-color: var(--azul);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        border-radius: 0;
+        transform: none;
+        opacity: 1;
+        overflow: visible;
+    }
+
+    .encabezado .menu-lateral .enlaces-menu {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: center;
+        align-items: center;
+        width: auto;
+        max-width: 100%;
+        margin: 0 auto;
+        gap: 14px;
+    }
+
+    .encabezado .menu-lateral .enlaces-menu a {
+        width: auto;
+        padding: 8px 16px;
+        font-size: 1.5rem;
+        line-height: 1.2;
+        text-align: center;
+        white-space: nowrap;
+    }
+}
+
+@media screen and (min-width: 1024px) {
+    html {
+        scroll-padding-top: 74px;
+    }
+
+    [id] {
+        scroll-margin-top: 74px;
+    }
+
+    .encabezado .menu-lateral {
+        padding: 14px 36px;
+    }
+
+    .encabezado .menu-lateral .enlaces-menu {
+        gap: 28px;
+    }
+
+    .encabezado .menu-lateral .enlaces-menu a {
+        padding: 10px 20px;
+        font-size: 1.6rem;
+    }
+}
+
+.encabezado .menu-lateral.fijo,
+.encabezado .menu-lateral.fixed {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    width: 100%;
+    z-index: 1001;
+}
