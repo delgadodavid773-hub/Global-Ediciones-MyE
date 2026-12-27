@@ -736,6 +736,7 @@ button,
         max-width: none;
         height: auto;
         min-height: 0;
+        flex-shrink: 0;
         margin: 0;
         padding: 10px 24px;
         background-color: var(--azul);
@@ -745,18 +746,13 @@ button,
         transform: none;
         overflow: visible;
         z-index: 1000;
-        transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-                    opacity 0.35s ease,
-                    width 0.4s ease,
-                    padding 0.4s ease,
-                    top 0.4s ease,
-                    left 0.4s ease;
+        transition: none;
     }
 
     .menu-lateral .enlaces-menu {
         display: flex;
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         width: auto;
