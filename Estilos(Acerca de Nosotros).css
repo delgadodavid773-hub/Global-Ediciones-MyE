@@ -337,6 +337,7 @@ h1 {
 .bloque-mision h2,
 .bloque-vision h2 {
     font-size: 2.5rem;
+    text-align: center;
     font-weight: 700;
     line-height: 1.3;
     margin: 0 0 12px;
