@@ -1,23 +1,29 @@
 :root {
     --blanco: #FFFFFF; 
-    --azul:#1D3557;
-    --azul-hover:#142843;
-    --azul-active:#0C1B30;
-    --opciones-hover:#142843;
-    --opciones-active:#14243B;
+    --azul: #1D3557;
+    --azul-hover: #142843;
+    --azul-active: #0C1B30;
+    --opciones-hover: #142843;
+    --opciones-active: #14243B;
     --naranja-pastel: #FFB380;
     --naranja: #E87524;
     --gris-claro: #F1F3F5;
 }
+
 html {
     font-size: 62.5%;
     box-sizing: border-box;
+    max-width: 100%;
+    overflow-x: clip;
 }
+
 *, *:before, *:after {
     box-sizing: inherit;
 }
+
 body {
     width: 100%;
+    max-width: 100%;
     margin: 0 auto;
     text-align: center; 
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
@@ -26,7 +32,13 @@ body {
     background-repeat: no-repeat;
     background-size: cover;
     background-attachment: fixed;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    overflow-x: clip;
 }
+
 /* Encabezado */
 .encabezado {
     position: relative;
@@ -36,6 +48,7 @@ body {
     gap: 20px;
     width: 100%;
 }
+
 /* Menú desplegable */
 .menu-desplegable {
     position: fixed;
@@ -49,14 +62,15 @@ body {
 
 /* Botón desplazado al encabezado del panel */
 .menu-desplegable.abierto {
-    top: 25px;
-    left: calc(70vw - 65px);
+    top: 20px;
+    left: calc(min(70vw, 380px) - 52px);
 }
 
 /* Menú oculto al bajar el scroll */
 .menu-desplegable.oculto {
     transform: translateY(-150%);
 }
+
 .menu {
     background-color: #1D3557;
     color: #FFFFFF;
@@ -78,6 +92,7 @@ body {
     position: relative;
     z-index: 1002;
 }
+
 /* Hover en PC */
 @media (hover: hover) {
     .menu:hover {
@@ -85,24 +100,33 @@ body {
         transform: translateY(-2px);
     }
 }
+
 .menu:active {
     transform: scale(0.94);
     background-color: #0C1B30;
 }
+
 /* Cuando el menú está abierto y el botón es una X */
 .menu.activo {
     background-color: transparent;
     box-shadow: none;
-    padding: 12px 0;
+    padding: 8px;
     font-size: 16px;
     border-radius: 0;
 }
+
+.menu-desplegable.abierto .icono-menu {
+    width: 18px;
+    height: 16px;
+}
+
 .icono-menu {
     width: 22px;
     height: 18px;
     position: relative;
     display: inline-block;
 }
+
 .icono-menu span {
     position: absolute;
     left: 0;
@@ -114,16 +138,12 @@ body {
                 top 0.6s ease,
                 opacity 0.4s ease;
 }
+
 /* Posición de las tres líneas */
-.icono-menu span:nth-child(1) {
-    top: 0;
-}
-.icono-menu span:nth-child(2) {
-    top: 7px;
-}
-.icono-menu span:nth-child(3) {
-    top: 14px;
-}
+.icono-menu span:nth-child(1) { top: 0; }
+.icono-menu span:nth-child(2) { top: 7px; }
+.icono-menu span:nth-child(3) { top: 14px; }
+
 /* Transformación a X */
 .menu.activo .icono-menu span:nth-child(1) {
     top: 7px;
@@ -136,6 +156,7 @@ body {
     top: 7px;
     transform: rotate(-45deg);
 }
+
 /* Fondo oscuro */
 .fondo-menu {
     position: fixed;
@@ -147,16 +168,17 @@ body {
     transition: opacity 0.35s ease,
                 visibility 0.35s ease;
 }
-/* Fondo visible */
+
 .fondo-menu.activo {
     opacity: 1;
     visibility: visible;
 }
+
 /* Panel lateral */
 .menu-lateral {
     position: fixed;
     top: 0;
-    right: 0;
+    left: 0;
     width: 70%;
     max-width: 380px;
     height: 100vh;
@@ -165,14 +187,14 @@ body {
     z-index: 1001;
     padding: 25px;
     box-shadow: -5px 0 20px rgba(0,0,0,0.2);
-    left: 0;
     transform: translateX(-100%);
     transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
 }
-/* Panel abierto */
+
 .menu-lateral.activo {
     transform: translateX(0);
 }
+
 /* Encabezado del menú */
 .titulo-menu {
     display: flex;
@@ -183,18 +205,20 @@ body {
     border-bottom: 1px solid rgba(255,255,255,0.35);
     min-height: 55px;
 }
-/* Texto MENÚ */
+
 .titulo-menu h2 {
     color: #FFFFFF;
     font-size: 2.5rem;
     margin: 0;
 }
+
 /* Opciones */
 .enlaces-menu {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
+
 .enlaces-menu a {
     display: block;
     color: #FFFFFF;
@@ -209,17 +233,20 @@ body {
                 padding-left 0.2s ease;
     -webkit-tap-highlight-color: transparent;
 }
+
 .enlaces-menu a:hover {
     background-color: var(--opciones-hover);
     padding-left: 14px;
 }
+
 .enlaces-menu a:active {
     background-color: var(--opciones-active);
     transform: scale(0.97);
 }
+
 .contacto-menu {
     display: flex;
-    align-items: left;
+    align-items: center;
     gap: 25px;
     margin-top: 40px;
     padding-top: 25px;
@@ -245,20 +272,27 @@ body {
     transform: translateY(-3px);
 }
 
-.contacto-icono.whatsapp {
-    color: white;
-    transform: translateY(-3px);
+/* Main */
+main {
+    flex: 1 0 auto;
+    width: 100%;
 }
+
 /* Imagen principal */
 .hero {
     width: 100%;
-    background-color: var(--azul);
+    background-color: #ffffff;
+    overflow: hidden;
 }
+
 .hero-imagen {
     display: block;
     width: 100%;
     height: auto;
+    object-fit: cover;
+    object-position: center;
 }
+
 /* Acciones debajo de la imagen */
 .hero-acciones {
     display: flex;
@@ -269,23 +303,26 @@ body {
     color: var(--azul);
     text-align: center;
 }
+
 .hero-acciones h1 {
     margin: 0;
     font-size: 2.8rem;
 }
+
 .hero-acciones p {
     max-width: 600px;
     margin: 0;
     font-size: 1.7rem;
     line-height: 1.5;
 }
-/* Botones de la portada */
+
 .hero-botones {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
     gap: 14px;
 }
+
 .boton-hero {
     display: inline-block;
     border: none;
@@ -299,36 +336,44 @@ body {
     text-decoration: none;
     transition: transform 0.15s ease, background-color 0.15s ease;
 }
+
 @media (hover: hover) {
     .boton-hero:hover {
         background-color: var(--azul-hover);
         transform: translateY(-2px);
     }
 }
+
 .boton-hero:active {
     transform: scale(0.94);
     background-color: var(--azul-active);
 }
+
+/* Niveles destacados */
 .niveles-destacados {
     padding: 48px max(20px, 5vw) 56px;
     background-color: #F1F3F5;
 }
+
 .seccion-intro {
     margin: 0 auto 28px;
     text-align: center;
 }
+
 .seccion-intro h2,
 .presentacion-editorial h2 {
     margin: 0 0 10px;
     color: var(--azul);
     font-size: 2.8rem;
 }
+
 .seccion-intro p,
 .presentacion-editorial p {
     margin: 0;
     font-size: 1.7rem;
     line-height: 1.6;
 }
+
 .niveles-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -336,6 +381,7 @@ body {
     max-width: 1180px;
     margin: 0 auto;
 }
+
 .nivel-card {
     overflow: hidden;
     border-radius: 14px;
@@ -346,31 +392,37 @@ body {
     box-shadow: 0 4px 14px rgba(29, 53, 87, 0.12);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
+
 .nivel-card:hover {
     transform: translateY(-4px);
     box-shadow: 0 8px 20px rgba(29, 53, 87, 0.18);
 }
+
 .nivel-card img {
     display: block;
     width: 100%;
     height: 190px;
     object-fit: cover;
 }
+
 .nivel-card-contenido {
     display: grid;
     gap: 8px;
     padding: 18px;
     font-size: 1.5rem;
 }
+
 .nivel-card-contenido strong {
     font-size: 1.8rem;
 }
+
 .nivel-card-flecha {
     justify-self: end;
     color: #E87524;
     font-size: 2.4rem;
     line-height: 1;
 }
+
 .presentacion-editorial {
     display: flex;
     flex-direction: column;
@@ -379,23 +431,30 @@ body {
     padding: 48px 20px 56px;
     text-align: center;
 }
+
 .presentacion-editorial p {
     max-width: 760px;
 }
+
 .presentacion-editorial a {
     color: var(--azul);
     font-size: 1.6rem;
     font-weight: bold;
     text-underline-offset: 4px;
 }
+
+/* Pie de página */
 .pie-pagina {
+    margin-top: auto;
+    width: 100%;
     padding: 38px max(20px, 5vw) 0;
-    background-color: #00356a;
+    background-color:var(--azul) ;
     color: var(--blanco);
     text-align: left;
     position: relative;
     z-index: 1;
 }
+
 .pie-columnas {
     display: grid;
     grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
@@ -404,16 +463,19 @@ body {
     margin: 0 auto;
     padding-bottom: 30px;
 }
+
 .pie-columna {
     display: flex;
     flex-direction: column;
     align-items: center;
     gap: 10px;
 }
+
 .pie-columna h2 {
     margin: 0 0 5px;
     font-size: 1.8rem;
 }
+
 .pie-columna p,
 .pie-columna a {
     margin: 0;
@@ -421,15 +483,16 @@ body {
     font-size: 1.4rem;
     line-height: 1.5;
 }
+
 .pie-columna a {
     text-decoration: none;
 }
+
 .pie-columna a:hover {
     text-decoration: underline;
     text-underline-offset: 3px;
 }
 
-/* Quitar destello azul al tocar enlaces o botones en móviles */
 a,
 button,
 .pie-pagina a,
@@ -438,12 +501,6 @@ button,
     -webkit-tap-highlight-color: transparent;
 }
 
-.pie-pagina a:focus:not(:focus-visible),
-.btn-whatsapp:focus:not(:focus-visible) {
-    outline: none;
-}
-
-/* Ambos íconos juntos y números independientes en un solo renglón */
 .pie-contacto-renglon {
     display: inline-flex;
     align-items: center;
@@ -473,11 +530,11 @@ button,
     flex-shrink: 0;
 }
 
-/* Redes sociales centradas */
 .pie-redes {
     align-items: center;
     text-align: center;
 }
+
 .pie-redes .pie-contacto-item {
     justify-content: center;
 }
@@ -488,16 +545,32 @@ button,
     gap: 8px;
     white-space: nowrap;
 }
+
 .pie-icono {
     width: 21px;
     height: 21px;
     flex-shrink: 0;
 }
+
+.pie-marca {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    align-self: center;
+    width: 100%;
+    height: 100%;
+    margin: 0 auto;
+    text-align: center;
+}
+
 .pie-marca img {
     display: block;
     width: min(100%, 190px);
     height: auto;
+    margin: 0 auto;
     background: transparent;
+    object-fit: contain;
 }
 
 .pie-inferior {
@@ -507,6 +580,7 @@ button,
     text-align: center;
     background-color: var(--azul);
 }
+
 .pie-inferior p {
     margin: 0;
     font-size: 1.2rem;
@@ -528,43 +602,13 @@ button,
     text-decoration: none;
     box-shadow: 0 6px 18px rgba(0, 0, 0, 0.25);
 }
+
 .icono-whatsapp {
     width: 28px;
     height: 28px;
 }
 
-@media (max-width: 900px) {
-    .pie-columnas {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-    .pie-divisor {
-        display: block;
-    }
-}
-/* Animación para abrir el menú */
-@keyframes abrirMenu {
-    from {
-        opacity: 0;
-        transform: scale(0.95) translateY(-8px);
-    }
-    to {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-}
-/* Animación para cerrar el menú */
-@keyframes cerrarMenu {
-    from {
-        opacity: 1;
-        transform: scale(1) translateY(0);
-    }
-    to {
-        opacity: 0;
-        transform: scale(0.95) translateY(-8px);
-    }
-}
-/* Transición al cambiar entre dispositivo móvil y PC */
+/* Tablets y PC: barra superior igualada a Niveles Educativos */
 @media screen and (min-width: 768px) {
     .menu-desplegable,
     .fondo-menu,
@@ -573,25 +617,45 @@ button,
         display: none;
     }
 
-    .menu-lateral {
+    .encabezado {
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        padding: 0;
+        gap: 0;
+    }
+
+    .encabezado header {
+        width: 100%;
+        min-height: 0;
+        padding: 0;
+    }
+
+    .encabezado .menu-lateral {
         position: static;
         top: auto;
         left: auto;
         right: auto;
+        display: flex;
+        justify-content: center;
+        align-items: center;
         width: 100%;
         max-width: none;
         height: auto;
         min-height: 52px;
+        margin: 0;
         padding: 10px 24px;
+        background-color: var(--azul);
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+        border-radius: 0;
         opacity: 1;
         transform: none;
+        overflow: visible;
         z-index: 1000;
-        display: flex;
-        justify-content: center;
-        align-items: center;
+        transition: none;
     }
 
-    .menu-lateral .enlaces-menu {
+    .encabezado .menu-lateral .enlaces-menu {
         display: flex;
         flex-direction: row;
         flex-wrap: nowrap;
@@ -603,7 +667,7 @@ button,
         gap: 14px;
     }
 
-    .menu-lateral .enlaces-menu a {
+    .encabezado .menu-lateral .enlaces-menu a {
         display: inline-flex;
         align-items: center;
         justify-content: center;
@@ -616,40 +680,73 @@ button,
         white-space: nowrap;
     }
 
-    body {
-        transition: padding-top 0.35s ease;
-    }
-}
-/* Media Queries para tablets y laptops (768px) */
-@media screen and (min-width: 768px) {
-    .encabezado { padding: 15px 25px; }
-    .hero-imagen { height: min(34vw, 380px); object-fit: cover; }
-    .hero-acciones { padding: 36px 20px 44px; }
-    .hero-acciones h1 { font-size: 3.6rem; }
-    .boton-hero { min-width: 220px; font-size: 1.6rem; padding: 14px 28px; }
-    .nivel-card img { height: 220px; }
-}
-/* Media Queries para pantallas más grandes (1024px) */
-@media screen and (min-width: 1024px) {
-    body {
-        min-height: 100vh;
-        background-image: url("Fondo_2.png");
-        background-position: center top;
-        background-repeat: no-repeat;
-        background-size: cover;
-        background-attachment: fixed;
+    .hero-imagen {
+        height: min(36vw, 400px);
     }
 
-    .encabezado { padding: 18px 40px; }
-    .menu-desplegable { left: 30px; }
-    .menu { font-size: 2.5rem; border-radius: 14px; }
-    .opciones-menu { min-width: 220px; }
-    .hero-acciones h1 { font-size: 4.2rem; }
-    .boton-hero { width: 250px; font-size: 1.7rem; border-radius: 14px; }
+    .hero-acciones {
+        padding: 36px 20px 44px;
+    }
+
+    .hero-acciones h1 {
+        font-size: 3.6rem;
+    }
+
+    .boton-hero {
+        min-width: 220px;
+        font-size: 1.6rem;
+        padding: 14px 28px;
+    }
+
+    .nivel-card img {
+        height: auto;
+        min-height: 0;
+        max-height: clamp(170px, 21vw, 240px);
+        padding: 12px;
+        background-color: #f3f8fb;
+        object-fit: contain;
+    }
+}
+
+@media screen and (max-width: 900px) and (min-width: 768px) {
+    .pie-columnas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+}
+
+/* Escritorio (1024px en adelante) */
+@media screen and (min-width: 1024px) {
+    .encabezado .menu-lateral {
+        min-height: 60px;
+        padding: 12px 36px;
+    }
+
+    .encabezado .menu-lateral .enlaces-menu {
+        gap: 28px;
+    }
+
+    .encabezado .menu-lateral .enlaces-menu a {
+        padding: 10px 20px;
+        font-size: 1.6rem;
+    }
+
+    .hero-imagen {
+        height: min(32vw, 440px);
+    }
+
+    .hero-acciones h1 {
+        font-size: 4.2rem;
+    }
+
+    .boton-hero {
+        width: 250px;
+        font-size: 1.7rem;
+        border-radius: 14px;
+    }
 
     .niveles-grid {
         max-width: 1140px;
-        margin: 0 auto;
         gap: 28px;
     }
 
@@ -659,43 +756,70 @@ button,
         align-items: center;
         padding: 22px;
         gap: 16px;
-        box-sizing: border-box;
     }
 
     .nivel-card img {
-        display: block;
-        width: 100%;
-        max-width: 100%;
-        height: auto;
-        max-height: clamp(220px, 22vw, 290px);
-        margin: 0 auto;
-        object-fit: contain;
+        max-height: clamp(210px, 22vw, 280px);
+        padding: 12px;
+    }
+
+    .pie-columnas {
+        grid-template-columns: 1.2fr 1fr 1fr 0.8fr;
+        gap: 32px;
     }
 }
 
+@media screen and (min-width: 1440px) {
+    .niveles-grid,
+    .pie-columnas {
+        max-width: 1320px;
+    }
+
+    .hero-imagen {
+        height: min(30vw, 520px);
+    }
+}
+
+/* Móviles */
 @media screen and (max-width: 767px) {
-    .niveles-destacados { padding: 36px 18px 42px; }
-    .niveles-grid { grid-template-columns: 1fr; gap: 16px; }
+    .niveles-destacados {
+        padding: 36px 18px 42px;
+    }
+
+    .niveles-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+    }
+
     .nivel-card {
         display: grid;
         grid-template-columns: minmax(110px, 38%) 1fr;
         align-items: stretch;
         padding: 0;
     }
+
     .nivel-card img {
-        display: block;
         width: 100%;
         height: 100%;
         min-height: 145px;
-        max-height: none;
         padding: 0;
         background-color: transparent;
         object-fit: cover;
-        object-position: center;
     }
-    .nivel-card-contenido { align-content: center; padding: 14px; }
-    .pie-columnas { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
-    .pie-marca img { width: min(100%, 150px); }
+
+    .nivel-card-contenido {
+        align-content: center;
+        padding: 14px;
+    }
+
+    .pie-columnas {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px 20px;
+    }
+
+    .pie-marca img {
+        width: min(100%, 150px);
+    }
 
     .pie-contacto-renglon {
         gap: 5px;
@@ -712,135 +836,7 @@ button,
     }
 }
 
-@media screen and (max-width: 420px) {
-    .pie-columnas { grid-template-columns: 1fr; gap: 24px; }
-}
-
-/* ==========================================================================
-   AGREGADO FINAL COMPLETO: ADAPTABILIDAD A TODOS LOS DISPOSITIVOS,
-   X SIEMPRE DENTRO DEL MENÚ, SIN BORDES EN HERO Y LOGO CENTRADO EN FOOTER
-   ========================================================================== */
-
-html,
-body {
-    max-width: 100%;
-    overflow-x: clip;
-}
-
-body {
-    min-height: 100vh;
-    min-height: 100dvh;
-    display: flex;
-    flex-direction: column;
-}
-
-main {
-    flex: 1 0 auto;
-    width: 100%;
-}
-
-.pie-pagina {
-    margin-top: auto;
-    width: 100%;
-}
-
-/* Mantener la X siempre dentro del menú lateral en cualquier dispositivo o giro */
-.menu-desplegable.abierto {
-    top: 20px !important;
-    left: calc(min(70vw, 380px) - 52px) !important;
-}
-
-.menu-desplegable.abierto .menu.activo {
-    padding: 8px !important;
-}
-
-.menu-desplegable.abierto .icono-menu {
-    width: 18px !important;
-    height: 16px !important;
-}
-
-/* Imagen principal sin bordes laterales en ningún dispositivo ni giro */
-.hero {
-    width: 100% !important;
-    background-color: #ffffff !important;
-    overflow: hidden;
-}
-
-.hero-imagen {
-    display: block !important;
-    width: 100% !important;
-    height: auto !important;
-    max-height: none !important;
-    object-fit: cover !important;
-    object-position: center !important;
-}
-
-/* Imágenes de los catálogos visibles completas en tablet y PC */
-@media screen and (min-width: 768px) {
-    .nivel-card img {
-        height: auto !important;
-        min-height: 0 !important;
-        max-height: clamp(170px, 21vw, 240px) !important;
-        padding: 12px !important;
-        background-color: #f3f8fb !important;
-        object-fit: contain !important;
-        object-position: center !important;
-    }
-}
-
-/* Centrar el logo de Global Ediciones dentro del footer */
-.pie-pagina .pie-marca {
-    display: flex !important;
-    flex-direction: column !important;
-    justify-content: center !important;
-    align-items: center !important;
-    align-self: center !important;
-    width: 100%;
-    height: 100%;
-    margin: 0 auto !important;
-    text-align: center !important;
-}
-
-.pie-pagina .pie-marca img {
-    display: block !important;
-    margin: 0 auto !important;
-    width: min(100%, 190px) !important;
-    height: auto !important;
-    object-fit: contain !important;
-}
-
-/* Celular (hasta 767px): tarjetas de libros/niveles iguales a la foto */
-@media screen and (max-width: 767px) {
-    .nivel-card {
-        display: grid !important;
-        grid-template-columns: minmax(110px, 38%) 1fr !important;
-        align-items: stretch !important;
-        padding: 0 !important;
-    }
-
-    .nivel-card img {
-        display: block !important;
-        width: 100% !important;
-        height: 100% !important;
-        min-height: 145px !important;
-        max-height: none !important;
-        padding: 0 !important;
-        margin: 0 !important;
-        background-color: transparent !important;
-        object-fit: cover !important;
-        object-position: center !important;
-    }
-}
-
-/* Celular en horizontal / girado / invertido (pantallas bajas con ancho mayor) */
 @media screen and (orientation: landscape) and (max-height: 540px) {
-    .hero-imagen {
-        width: 100% !important;
-        height: auto !important;
-        max-height: none !important;
-        object-fit: cover !important;
-    }
-
     .menu-lateral {
         width: min(70%, 360px);
         max-height: 100dvh;
@@ -854,148 +850,19 @@ main {
     }
 
     .niveles-grid {
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        gap: 14px !important;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 14px;
     }
 }
 
-/* Tablets y PC: barra superior limpia, centrada y sin desarmarse ni sobrar espacio */
-@media screen and (min-width: 768px) {
-    .encabezado {
-        display: block !important;
-        width: 100% !important;
-        padding: 0 !important;
-        gap: 0 !important;
-    }
-
-    .encabezado header {
-        width: 100%;
-        min-height: 0;
-        padding: 0;
-    }
-
-    .encabezado .menu-lateral {
-        position: static !important;
-        top: auto !important;
-        left: auto !important;
-        right: auto !important;
-        display: flex !important;
-        justify-content: center !important;
-        align-items: center !important;
-        width: 100% !important;
-        max-width: none !important;
-        height: auto !important;
-        min-height: 52px !important;
-        margin: 0 !important;
-        padding: 10px 24px !important;
-        background-color: var(--azul) !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12) !important;
-        border-radius: 0 !important;
-        transform: none !important;
-        opacity: 1 !important;
-        overflow: visible !important;
-    }
-
-    .encabezado .menu-lateral .enlaces-menu {
-        display: flex !important;
-        flex-direction: row !important;
-        flex-wrap: nowrap !important;
-        justify-content: center !important;
-        align-items: center !important;
-        width: auto !important;
-        max-width: 100% !important;
-        margin: 0 auto !important;
-        gap: 14px !important;
-    }
-
-    .encabezado .menu-lateral .enlaces-menu a {
-        display: inline-flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        width: auto !important;
-        padding: 8px 16px !important;
-        font-size: 1.5rem !important;
-        line-height: 1.2 !important;
-        border-radius: 10px !important;
-        text-align: center !important;
-        white-space: nowrap !important;
-    }
-
-    .hero-imagen {
-        width: 100% !important;
-        height: min(36vw, 400px) !important;
-        max-height: none !important;
-        object-fit: cover !important;
-    }
-}
-
-/* Pantallas intermedias antes de 4 columnas en footer */
-@media screen and (max-width: 900px) and (min-width: 768px) {
-    .pie-columnas {
-        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 24px !important;
-    }
-}
-
-/* Pantallas grandes / escritorio (1024px en adelante) */
-@media screen and (min-width: 1024px) {
-    .encabezado .menu-lateral {
-        min-height: 60px !important;
-        padding: 12px 36px !important;
-    }
-
-    .encabezado .menu-lateral .enlaces-menu {
-        flex-wrap: nowrap !important;
-        gap: 28px !important;
-    }
-
-    .encabezado .menu-lateral .enlaces-menu a {
-        padding: 10px 20px !important;
-        font-size: 1.6rem !important;
-        line-height: 1.2 !important;
-    }
-
-    .hero-imagen {
-        height: min(32vw, 440px) !important;
-        max-height: none !important;
-        object-fit: cover !important;
-    }
-
-    .nivel-card img {
-        max-height: clamp(210px, 22vw, 280px) !important;
-        padding: 12px !important;
-    }
-
-    .pie-columnas {
-        grid-template-columns: 1.2fr 1fr 1fr 0.8fr !important;
-        gap: 32px !important;
-    }
-}
-
-@media (hover: hover) and (min-width: 1024px) {
-    .encabezado .menu-lateral .enlaces-menu a:hover {
-        padding-left: 20px !important;
-    }
-}
-
-/* Pantallas ultrapanorámicas o muy grandes */
-@media screen and (min-width: 1440px) {
-    .niveles-grid,
-    .pie-columnas {
-        max-width: 1320px !important;
-    }
-
-    .hero-imagen {
-        height: min(30vw, 520px) !important;
-        max-height: none !important;
-        object-fit: cover !important;
-    }
-}
-
-/* Pantallas muy angostas */
 @media screen and (max-width: 420px) {
+    .pie-columnas {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
     .nivel-card {
-        grid-template-columns: minmax(95px, 38%) 1fr !important;
+        grid-template-columns: minmax(95px, 38%) 1fr;
     }
 }
 
@@ -1004,14 +871,4 @@ main {
         scroll-behavior: auto;
         transition-duration: 0.01ms;
     }
-}
-
-.enlaces-menu a:hover {
-    background-color: var(--opciones-hover);
-    padding-left: 14px;
-}
-
-.enlaces-menu a:active {
-    background-color: var(--opciones-active);
-    transform: scale(0.97);
 }
