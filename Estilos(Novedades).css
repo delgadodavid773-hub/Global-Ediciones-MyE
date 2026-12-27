@@ -617,9 +617,9 @@ button,
         width: 100%;
         max-width: none;
         height: auto;
-        min-height: 0;
+        min-height: 52px;
         margin: 0;
-        padding: 12px 24px;
+        padding: 10px 24px;
         background-color: var(--azul);
         box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
         border-radius: 0;
@@ -632,7 +632,7 @@ button,
     .menu-lateral .enlaces-menu {
         display: flex;
         flex-direction: row;
-        flex-wrap: wrap;
+        flex-wrap: nowrap;
         justify-content: center;
         align-items: center;
         width: auto;
@@ -642,10 +642,14 @@ button,
     }
 
     .menu-lateral .enlaces-menu a {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
         width: auto;
         font-size: 1.5rem;
         line-height: 1.2;
         padding: 8px 16px;
+        border-radius: 10px;
         text-align: center;
         white-space: nowrap;
     }
@@ -691,7 +695,8 @@ button,
     }
 
     .menu-lateral {
-        padding: 14px 36px;
+        min-height: 60px;
+        padding: 12px 36px;
     }
 
     .menu-lateral .enlaces-menu {
@@ -722,6 +727,12 @@ button,
         width: min(100%, 190px);
         height: auto;
         object-fit: contain;
+    }
+}
+
+@media (hover: hover) and (min-width: 1024px) {
+    .menu-lateral .enlaces-menu a:hover {
+        padding-left: 20px;
     }
 }
 
