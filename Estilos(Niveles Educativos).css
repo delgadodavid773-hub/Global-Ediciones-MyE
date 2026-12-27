@@ -1007,7 +1007,7 @@ button,
 
 .enlaces-menu a:hover {
     background-color: var(--opciones-hover);
-    padding-left: 14px;
+    padding-left: 10px;
 }
 
 .enlaces-menu a:active {
