@@ -737,7 +737,7 @@ button,
     }
 }
 
-/* Pantallas anchas / tablets y escritorio (768px en adelante): menú superior horizontal fijo */
+/* Pantallas anchas / tablets y escritorio (768px en adelante): menú superior horizontal, pegado a los bordes y limpio */
 @media screen and (min-width: 768px) {
     .encabezado {
         display: flex;
@@ -818,6 +818,7 @@ button,
         max-width: none;
         height: auto;
         min-height: 0;
+        flex-shrink: 0;
         margin: 0;
         padding: 10px 24px;
         background-color: var(--azul);
@@ -827,7 +828,6 @@ button,
         transform: none;
         overflow: visible;
         z-index: 1000;
-        flex-shrink: 0;
         transition: none;
     }
 
