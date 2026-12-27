@@ -1004,3 +1004,13 @@ button,
         object-fit: contain;
     }
 }
+
+.enlaces-menu a:hover {
+    background-color: var(--opciones-hover);
+    padding-left: 14px;
+}
+
+.enlaces-menu a:active {
+    background-color: var(--opciones-active);
+    transform: scale(0.97);
+}
