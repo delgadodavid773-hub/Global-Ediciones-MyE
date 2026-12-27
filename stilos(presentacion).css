@@ -1003,8 +1003,3 @@ main {
         transition-duration: 0.01ms;
     }
 }
-
-.enlaces-menu a:hover {
-    background-color: var(--opciones-hover);
-    padding-left: 14px;
-}
