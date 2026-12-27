@@ -264,8 +264,7 @@ body {
     border-radius: 12px;
     text-align: left;
     transition: background-color 0.2s ease,
-                transform 0.15s ease,
-                padding-left 0.2s ease;
+                transform 0.15s ease;
     -webkit-tap-highlight-color: transparent;
 }
 
@@ -1007,7 +1006,6 @@ button,
 
 .enlaces-menu a:hover {
     background-color: var(--opciones-hover);
-    padding-left: 10px;
 }
 
 .enlaces-menu a:active {
