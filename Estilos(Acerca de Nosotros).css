@@ -20,10 +20,9 @@ html {
 }
 
 body {
-        width: 100%;
+    width: 100%;
     max-width: 100%;
     margin: 0 auto;
-    padding: 0;
     text-align: center;
     font-family: 'Gill Sans', 'Gill Sans MT', Calibri, 'Trebuchet MS', sans-serif;
     min-height: 100vh;
@@ -31,11 +30,6 @@ body {
     display: flex;
     flex-direction: column;
     overflow-x: clip;
-    background-image: url("Fondo_2.png");
-    background-position: center center;
-    background-repeat: no-repeat;
-    background-size: cover;
-    background-attachment: fixed;
 }
 
 /* Estilos del encabezado */
@@ -354,41 +348,48 @@ h1 {
     line-height: 1.6;
 }
 
-/* Estilos del organigrama */
+
+/* Plantel editorial */
 .organigrama {
+    background-color: #FFFFFF;
     text-align: center;
-    padding: 5px;
+    padding: 20px 10px;
     max-width: 500px;
     margin: 0 auto;
     font-family: sans-serif;
 }
 
-/* Espaciado entre bloques de trabajo */
+/* Secciones */
 .equipo-seccion {
-    margin-bottom: 25px;
+    width: 90%;
+    margin: 30px auto;
 }
 
-/* Títulos de cada sección del equipo */
+/* Títulos */
 .equipo-titulo {
     font-size: 1.8rem;
     font-weight: bold;
-    margin-bottom: 6px;
-    display: block;
+    text-align: center;
+    margin: 0 0 12px;
 }
 
-/* Viñeta decorativa para los títulos del equipo */
-.equipo-titulo::before {
-    content: "\2022 ";
-    font-size: 1.3rem;
-    margin-right: 4px;
-}
-
-/* Lista de nombres del equipo */
-.equipo-seccion p {
-    margin: 4px 0;
+/* Lista centrada con viñetas uniformes */
+.equipo-lista {
+    display: table;
+    margin: 0 auto;
+    padding-left: 22px;
+    text-align: left;
     font-size: 1.6rem;
-    line-height: 1.3;
+    line-height: 1.6;
 }
+
+/* Nombres */
+.equipo-lista li {
+    padding-left: 3px;
+    margin-bottom: 4px;
+}
+
+
 
 /* Estilos de la firma de la empresa */
 .firma {
