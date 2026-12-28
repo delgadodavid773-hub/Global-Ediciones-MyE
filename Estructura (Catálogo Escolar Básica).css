@@ -43,9 +43,10 @@ body {
     flex-direction: column;
     overflow-x: clip;
     background-image: url("Fondo_2.png");
-    background-position: center top;
+    background-position: center center;
     background-repeat: no-repeat;
     background-size: cover;
+    background-attachment: fixed;
 }
 
 /* Encabezado */
@@ -281,7 +282,11 @@ body {
     border-radius: 6px;
     font-size: 1.5rem;
     font-weight: bold;
+    line-height: 1.15;
     text-decoration: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
 }
 
 /* Footer */
@@ -424,8 +429,10 @@ body {
     }
 
     .consultar-libro {
-        padding: 8px;
-        font-size: 1.3rem;
+        min-height: 40px;
+        padding: 8px 6px;
+        font-size: clamp(1.1rem, 3.2vw, 1.3rem);
+        letter-spacing: -0.02em;
     }
 
     .pie-columnas {
