@@ -187,6 +187,9 @@ body {
 }
 
 .grado-tab {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
     flex: 1 1 calc(50% - 10px);
     max-width: 175px;
     min-height: 50px;
@@ -200,6 +203,7 @@ body {
     font: inherit;
     font-size: 1.35rem;
     font-weight: 700;
+    line-height: 1.1;
     cursor: pointer;
 
     transition: background-color 140ms ease,
